@@ -1,0 +1,38 @@
+﻿@model List<Student>
+
+<section class="section">
+    <div class="columns is-multiline">
+        @foreach (var std in Model)
+        {
+            <div class="column is-one-third">
+                <div class="box" style="border-top: 4px solid #764ba2;">
+                    <div class="media">
+                        <div class="media-left">
+                            <figure class="image is-64x64">
+                                <img src="~/Image/1.jpg" alt="Student image" class="is-rounded">
+                            </figure>
+                        </div>
+                        <div class="media-content">
+                            <p class="title is-5 mb-1">@std.Name</p>
+                            <p class="subtitle is-6">Department: <span class="has-text-weight-semibold">@std.Department.Name</span></p>
+                            <p>Age: <span class="tag is-info">@std.Age</span> | Address: <span class="tag is-light">@std.Address</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <p class="has-text-weight-semibold">Courses & Grades:</p>
+                        <div class="tags">
+                        @foreach(var c in std.CourseStudents)
+                        {
+                            var color = c.Grade < c.Course.MinDegree ? "is-danger" : "is-success";
+                            <span class="tag @color">@c.Course.Name: @c.Grade</span>
+                        }
+                        </div>
+                    </div>
+                    <div class="has-text-right mt-2">
+                        <span class="is-size-7 has-text-grey">Last updated 3 mins ago</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

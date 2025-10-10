@@ -1,0 +1,70 @@
+﻿@model List<Department>
+
+<section class="section">
+    <div class="level mb-4">
+        <div class="level-left">
+            <a href="/Dept/Add" class="button is-link is-light mr-2">New Department</a>
+            <a href="/Dept/AddV2" class="button is-primary is-light">New DepartmentV2</a>
+        </div>
+    </div>
+    <div class="table-container">
+        <table class="table is-striped is-hoverable is-fullwidth">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Manager</th>
+                    <th>Location</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dep in Model)
+                {
+                    <tr>
+                        <td>@dep.Id</td>
+                        <td>@dep.Name</td>
+                        <td>@dep.Manger</td>
+                        <td>@dep.Location</td>
+                        <td><a class="has-text-link" asp-action="Edit" asp-controller="Dept" asp-route-id="@dep.Id">Edit</a></td>
+                        <td><a class="has-text-danger" href="javascript:void(0);" onclick="openDeleteModal('@dep.Id')">Delete</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal" id="deleteModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head has-background-danger">
+            <p class="modal-card-title has-text-white">Confirm Delete</p>
+            <button class="delete" aria-label="close" onclick="closeDeleteModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            Are you sure you want to delete this department?
+        </section>
+        <footer class="modal-card-foot">
+            <form id="deleteForm" method="post">
+                <button type="button" class="button" onclick="closeDeleteModal()">Cancel</button>
+                <button type="submit" class="button is-danger">Delete</button>
+            </form>
+        </footer>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openDeleteModal(id) {
+            var form = document.getElementById("deleteForm");
+            form.action = '/Dept/Delete/' + id;
+            document.getElementById('deleteModal').classList.add('is-active');
+        }
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('is-active');
+        }
+    </script>
+}
+

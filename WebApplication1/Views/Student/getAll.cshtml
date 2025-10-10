@@ -1,0 +1,46 @@
+﻿@model List<Student>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="notification is-success is-light">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<section class="section">
+    <div class="level mb-4">
+        <div class="level-left">
+            <a href="/Student/Add" class="button is-link is-light">New Student</a>
+        </div>
+    </div>
+    <div class="table-container">
+        <table class="table is-striped is-hoverable is-fullwidth">
+            <thead>
+                <tr>
+                    <th>SSN</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Address</th>
+                    <th>Department</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var std in Model)
+                {
+                    <tr>
+                        <td>@std.ID</td>
+                        <td>@std.Name</td>
+                        <td>@std.Age</td>
+                        <td>@std.Address</td>
+                        <td>@std.Department.Name</td>
+                        <td><a class="has-text-link" asp-action="Edit" asp-controller="Student" asp-route-id="@std.ID">Edit</a></td>
+                        <td><a class="has-text-danger" asp-action="Delete" asp-controller="Student" asp-route-id="@std.ID">Delete</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+

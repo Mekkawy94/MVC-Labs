@@ -1,0 +1,30 @@
+﻿@model Student
+
+<form asp-action="AddNew" asp-controller="Student" method="post">
+    <div class="form-group">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Age" class="form-label"></label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DeptId" class="form-label"></label>
+        <select asp-for="DeptId"
+                asp-items="@(new SelectList(ViewBag.dept, "Id", "Name"))"
+                class="form-control">
+            <option value="">-- Select Department --</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+

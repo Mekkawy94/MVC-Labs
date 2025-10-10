@@ -1,0 +1,40 @@
+﻿@model List<Instructor>
+
+<section class="section">
+    <div class="level mb-4">
+        <div class="level-left">
+            <a href="/Instructor/Add" class="button is-link is-light">New Instructor</a>
+        </div>
+    </div>
+    <div class="table-container">
+        <table class="table is-striped is-hoverable is-fullwidth">
+            <thead>
+                <tr>
+                    <th>SSN</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Address</th>
+                    <th>Salary</th>
+                    <th>Department</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Instructor std in Model)
+                {
+                    <tr>
+                        <td>@std.ID</td>
+                        <td>@std.Name</td>
+                        <td>@std.Age</td>
+                        <td>@std.Address</td>
+                        <td>@std.Salary</td>
+                        <td>@std.Department?.Name</td>
+                        <td><a class="has-text-link" asp-action="Edit" asp-controller="Instructor" asp-route-id="@std.ID">Edit</a></td>
+                        <td><a class="has-text-danger" asp-action="Delete" asp-controller="Instructor" asp-route-id="@std.ID">Delete</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

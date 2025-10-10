@@ -1,0 +1,38 @@
+﻿@model List<Course>
+@if (User.IsInRole("Admin"))
+{
+    <section class="section">
+        <a href="/Course/Add" class="button is-primary is-light mb-4">New Course</a>
+    </section>
+}
+<section class="section">
+    <div class="table-container">
+        <table class="table is-striped is-hoverable is-fullwidth">
+            <thead>
+                <tr>
+                    <th>Num</th>
+                    <th>Name</th>
+                    <th>Topic</th>
+                    <th>Degree</th>
+                    <th>MinDegree</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Num</td>
+                        <td>@c.Name</td>
+                        <td>@c.Topic</td>
+                        <td>@c.Degree</td>
+                        <td>@c.MinDegree</td>
+                        <td><a class="has-text-link" asp-action="Edit" asp-controller="Course" asp-route-id="@c.Num">Edit</a></td>
+                        <td><a class="has-text-danger" asp-action="Delete" asp-controller="Course" asp-route-id="@c.Num">Delete</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
